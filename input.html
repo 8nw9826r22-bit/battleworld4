@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Input system tests - Battle Draw: Flag Wars</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  html, body { position: static; overflow: auto; touch-action: auto; }
+  #surface { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background: #f7f8fa; touch-action: none; }
+  #report { position: absolute; left: 0; top: 730px; width: 100%; padding: 10px; font: 13px/1.5 ui-monospace, monospace; user-select: text; -webkit-user-select: text; }
+  .pass { color: #1f8a4c; } .fail { color: #b8321d; font-weight: 700; }
+  #dockHost { position: absolute; left: 1300px; top: 0; height: 720px; display: flex; }
+</style>
+</head>
+<body>
+<div id="surface"></div>
+<div id="dockHost"><div id="tdock0" class="dock left open" style="height:720px"></div><div id="tdock1" class="dock right open" style="height:720px"></div></div>
+<div id="report">Running…</div>
+<script type="module" src="input-tests.js"></script>
+</body>
+</html>

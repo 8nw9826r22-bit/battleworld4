@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="Battle Draw: Flag Wars - a two-player draw-your-army battle game with capture the flag and live stances.">
+<title>Battle Draw: Flag Wars</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="dockL" class="dock left" data-player="0"></div>
+  <div id="stage">
+    <canvas id="cv"></canvas>
+    <div id="curtainL" class="curtain left hidden"><div class="curtain-text"></div></div>
+    <div id="curtainR" class="curtain right hidden"><div class="curtain-text"></div></div>
+    <div id="hud" class="hidden"></div>
+    <div id="toasts"></div>
+    <div id="banner" class="hidden"></div>
+    <div id="countdown" class="hidden"></div>
+    <div id="startWrap" class="hidden"><button id="startBtn" class="start-btn"><span class="fill"></span><span class="lbl">HOLD TO<br>START BATTLE</span></button></div>
+  </div>
+  <div id="dockR" class="dock right" data-player="1"></div>
+  <div id="screens"></div>
+  <div id="rotate" class="hidden">
+    <div class="rotate-card">
+      <div class="phone-ico"></div>
+      <h2>Rotate your device</h2>
+      <p>Battle Draw is played in landscape.</p>
+    </div>
+  </div>
+</div>
+<noscript>This game needs JavaScript.</noscript>
+<div id="loadError" style="display:none;position:fixed;inset:0;z-index:200;background:#fff;align-items:center;justify-content:center;text-align:center;font:600 16px system-ui;padding:24px"></div>
+<script>
+  // Visible fallback instead of a blank page if the game scripts cannot load
+  function bdLoadFail(msg) { var e = document.getElementById('loadError'); e.style.display = 'flex'; e.innerHTML = '<div><h2>Battle Draw could not start</h2><p>' + msg + '</p></div>'; }
+  if (location.protocol === 'file:') bdLoadFail('Open it from a web address (GitHub Pages or a local server), not by double-clicking index.html.');
+  setTimeout(function () { if (!window.game && location.protocol !== 'file:') bdLoadFail('A game file failed to load. Check that every .js file from the zip is in the same folder as index.html, then reload.'); }, 6000);
+</script>
+<script type="module" src="main.js" onerror="bdLoadFail('main.js is missing. Upload every file from the zip next to index.html.')"></script>
+</body>
+</html>

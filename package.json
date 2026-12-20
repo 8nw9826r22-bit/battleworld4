@@ -1,0 +1,1 @@
+{ "name": "battle-draw-flag-wars", "private": true, "type": "module", "description": "Static site. No build step; package.json only lets Node run the balance tools." }
